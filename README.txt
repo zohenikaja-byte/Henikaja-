@@ -24,12 +24,4 @@ PUBLICATION SUR VERCEL :
 3. Choisir un déploiement de site statique : aucun framework ni commande de build n'est nécessaire.
 4. Après déploiement, Vercel fournira une adresse publique en .vercel.app.
 
-Le site peut être publié depuis le compte Vercel du propriétaire.
-
-MISES À JOUR DE CETTE VERSION :
-- Expérience Chat Operator précisée (plus de 5 mois).
-- Ajout du parcours finance/comptabilité et communication/marketing.
-- Ajout d’une section Langues.
-- Amélioration des métadonnées de partage, de l’accessibilité clavier et du responsive.
-
-IMPORTANT : vérifiez que les niveaux de langue et chaque compétence décrivent fidèlement votre niveau réel avant de diffuser le portfolio.
+Le site n'est pas encore publié : le déploiement doit être effectué depuis le compte du propriétaire.

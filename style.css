@@ -12,14 +12,3 @@
 .work-link{display:inline-block;color:#9dbaff;font-size:12px;font-weight:700}
 .works-content{padding-top:25px}
 @media(max-width:650px){.work-grid{grid-template-columns:1fr}}
-
-/* Améliorations de lisibilité et de responsive design */
-html{scroll-padding-top:24px}
-.topbar nav a:focus-visible,.btn:focus-visible,.work-link:focus-visible,.menu-toggle:focus-visible{outline:2px solid #9dbaff;outline-offset:4px}
-.language-content{padding-top:25px}
-.language-list{display:grid;gap:12px;margin-top:28px}
-.language-list>div{display:flex;justify-content:space-between;gap:20px;align-items:center;padding:17px 18px;border:1px solid #2a3650;background:#111b30;border-radius:7px}
-.language-list strong{font:700 14px Manrope,sans-serif;color:#eef2fb}
-.language-list span{font-size:12px;color:#9eabc2;text-align:right}
-@media(max-width:650px){.language-content{padding-top:0}.language-list>div{align-items:flex-start;flex-direction:column;gap:4px}.language-list span{text-align:left}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
