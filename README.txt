@@ -1,31 +1,47 @@
-Efa nataoko ny fanovana! Nampidiriko ao amin'ilay HTML ny vidéo vaovao, ary nosoloiko ny référence an'ilay sary.
+from pathlib import Path
 
-HTML nohavaozina
+src = Path("/mnt/data/Texte collé.txt")
+html = src.read_text(encoding="utf-8")
 
-**Ireto ny fanovana vita:**
+html = html.replace(
+    '<img src="henikaja.jpg" alt="Portrait professionnel de Henikaja \'Ntsoa">',
+    '<img src="Photo%20de%20Henikaja.png" alt="Portrait professionnel de Henikaja \'Ntsoa">'
+)
 
-1. Sary taloha `henikaja.jpg` → `Photo de Henikaja.png`.
-2. Nampiana `Henikaja_REMIX_2.mp4` eo ambanin'ilay vidéo faharoa.
-3. Notazonina ireo vidéo roa efa tao.
-4. Nohavaozina ny soratra hoe « Trois exemples de vidéos ».
+html = html.replace(
+    '<p class="lead">Deux exemples de vidéos réalisées et présentées dans mon portfolio.</p>',
+    '<p class="lead">Trois exemples de vidéos réalisées et présentées dans mon portfolio.</p>'
+)
 
-**index.html**
+old = '''          </article>
+        </div>
+      </div>
+    </section>
 
-Prêt
+    <section class="section-wrap section" id="formation">'''
 
-Télécharger le HTML modifié⁠
+new = '''          </article>
+          <article class="work-card">
+            <video controls preload="metadata" playsinline>
+              <source src="Henikaja_REMIX_2.mp4" type="video/mp4">
+              Votre navigateur ne prend pas en charge la lecture vidéo.
+            </video>
+            <h3>Henikaja REMIX 2</h3>
+            <p>Vidéo de présentation.</p>
+            <a class="work-link" href="Henikaja_REMIX_2.mp4" target="_blank" rel="noopener">Ouvrir la vidéo ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
 
-### **Dingana manaraka**
+    <section class="section-wrap section" id="formation">'''
 
-Ao amin'ilay dossier portfolio, ataovy mitovy toerana amin'ny `index.html` ireto fichiers ireto:
+if old not in html:
+    raise ValueError("Impossible de repérer l'emplacement exact pour ajouter la troisième vidéo.")
 
-- `Photo de Henikaja.png`
-- `Henikaja_REMIX_2.mp4`
+html = html.replace(old, new, 1)
 
-Avy eo soloy amin'ilay `index.html` vaovao ilay taloha.
-
-**Aza adino:** araka ilay HTML nomenao, vidéo 2 no efa voasoratra, ka lasa 3 no ho hita rehefa ampiana ity vaovao ity. Tsy mbola vidéo 4. Mila jerena koa ny fisian'ny fichiers rehetra alohan'ny Deploy. Vercel dia afaka manao déploiement avy amin'ny GitHub rehefa voaray ny commit.&#x20;
-
-[image](https://www.google.com/s2/favicons?domain=https://vercel.com\&sz=32)
-
-vercel.com
+out = Path("/mnt/data/index.html")
+out.write_text(html, encoding="utf-8")
+print(f"Fichier créé : {out}")
+print("Modifications : photo remplacée dans le chemin HTML ; vidéo Henikaja_REMIX_2.mp4 ajoutée après les deux vidéos existantes.")
